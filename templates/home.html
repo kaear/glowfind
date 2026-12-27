@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlowFind</title>
+  <style>
+    body { font-family: Avenir, Arial, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px; }
+    a { color: #12b8aa; }
+    form { display: flex; gap: 10px; max-width: 650px; }
+    input, button { font-size: 18px; padding: 12px; border: 2px solid #b8123f; border-radius: 8px; }
+    input { flex: 1; min-width: 0; }
+    button { background: #b8123f; color: white; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 28px 20px; }
+    .products img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #f3f1f5; border-radius: 8px; }
+    .products p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <p><a href="/">GlowFind</a> | <a href="/dashboard">Dashboard</a></p>
+  <h1>Search beauty products</h1>
+
+  <form>
+    <input name="q" value="{{ keywords }}" placeholder="oat cream" aria-label="Keywords" required>
+    <button>Search</button>
+  </form>
+
+  {% if keywords %}
+    <h2>{{ products|length }} result{% if products|length != 1 %}s{% endif %} for "{{ keywords }}"</h2>
+    {% if not products %}<p>Try a different or shorter keyword.</p>{% endif %}
+  {% else %}
+    <p>Try blush, ceramide, lip gloss or mascara.</p>
+  {% endif %}
+
+  <div class="products">
+    {% for product in products %}
+    <div>
+      <img src="{{ product.image_url }}&width=480" alt="{{ product.title }}" loading="lazy">
+      <p>{{ product.store }}</p>
+      <p><b>{{ product.title }}</b></p>
+      <p>${{ "%.2f"|format(product.price) }} {% if not product.available %}(sold out){% endif %}</p>
+      <p><a href="/go/{{ product.id }}" target="_blank">View product</a></p>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

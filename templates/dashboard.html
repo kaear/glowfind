@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlowFind Dashboard</title>
+  <style>
+    body { font-family: Avenir, Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 24px; }
+    a { color: #b9bd4e; }
+    .bar { height: 22px; background: #5e59ba; }
+  </style>
+</head>
+<body>
+  <p><a href="/">GlowFind</a> | <a href="/dashboard">Dashboard</a></p>
+  <h1>Dashboard</h1>
+
+  <h2>Funnel</h2>
+  {% for row in funnel %}
+    <p>{{ row.step }}: {{ row.visitors }}</p>
+    {% if funnel[0].visitors > 0 %}
+    <div class="bar" style="width: {{ 100 * row.visitors / funnel[0].visitors }}%"></div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Top searches</h2>
+  <ul>
+    {% for row in top_searches %}<li>{{ row.keywords }} ({{ row.times }})</li>{% else %}<li>None yet</li>{% endfor %}
+  </ul>
+
+  <h2>Searches with no results</h2>
+  <ul>
+    {% for row in no_results %}<li>{{ row.keywords }} ({{ row.times }})</li>{% else %}<li>None yet</li>{% endfor %}
+  </ul>
+</body>
+</html>
