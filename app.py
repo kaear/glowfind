@@ -27,14 +27,25 @@ def home():
         save_event(db, visitor, "visit")
 
     keywords = request.args.get("q", "").strip().lower()
+    sort = request.args.get("sort", "match")
+    
     results = []
     if keywords:
         products = db.execute("SELECT * FROM products").fetchall()
         results = search(products, keywords)
+
+        def get_price(product):
+            return product["price"]
+
+        if sort == "low":
+            results.sort(key=get_price)
+        elif sort == "high":
+            results.sort(key=get_price, reverse=True)
+            
         save_event(db, visitor, "search", keywords, len(results))
     db.close()
 
-    response = make_response(render_template("home.html", keywords=keywords, products=results))
+    response = make_response(render_template("home.html", keywords=keywords, products=results, sort=sort))
     response.set_cookie("visitor", visitor)
     return response
 

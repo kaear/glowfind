@@ -53,3 +53,12 @@ def test_funnel(client):
     db.close()
     assert [row["visitors"] for row in rows] == [1, 1, 1, 1]
     assert client.get("/dashboard").status_code == 200
+    
+def test_sort_low(client):
+    page = client.get("/?q=mascara&sort=low").text
+    assert page.index("$17.00") < page.index("$34.00")
+    
+def test_sort_high(client):
+    page = client.get("/?q=mascara&sort=high").text
+    assert page.index("$17.00") > page.index("$34.00")
+    

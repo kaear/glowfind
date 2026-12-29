@@ -20,5 +20,5 @@ Then open http://localhost:5050
 - `search.py` builds an index (a dictionary of word -> product ids) and uses sets to find products that match every keyword
 - Products and visitor activity are saved in SQLite
 - The dashboard shows a funnel: visited -> searched -> saw products -> clicked
-- - `update_products.py` downloads products from 17 beauty stores (about 4,600 products in December 2026). `products.csv` has 68 products so the app works before the first download
+- `update_products.py` downloads products from 25 beauty stores (about 6,100 products in December 2026). `products.csv` has 68 products so the app works before the first download
 - Run the tests with `pytest`

@@ -22,6 +22,11 @@
 
   <form>
     <input name="q" value="{{ keywords }}" placeholder="oat cream" aria-label="Keywords" required>
+      <select name="sort">
+        <option value="match" {% if sort == "match" %}selected{% endif %}>Best match</option>
+        <option value="low" {% if sort == "low" %}selected{% endif %}>Lowest Price</option>
+        <option value="high" {% if sort == "high" %}selected{% endif %}>Highest Price</option>
+      </select>
     <button>Search</button>
   </form>
 
