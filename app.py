@@ -3,9 +3,10 @@ import uuid
 from flask import Flask, make_response, redirect, render_template, request
 
 from database import connect
-from search import search
+from search import build_index, search
 
 app = Flask(__name__)
+saved_index = None  # built on the first search, then reused
 
 
 def save_event(db, visitor, action, keywords="", result_count=0):
@@ -18,6 +19,7 @@ def save_event(db, visitor, action, keywords="", result_count=0):
 
 @app.route("/")
 def home():
+    global saved_index
     db = connect()
 
     # give new visitors a random id and keep it in a cookie
@@ -32,8 +34,11 @@ def home():
     results = []
     if keywords:
         products = db.execute("SELECT * FROM products").fetchall()
-        results = search(products, keywords)
-
+        
+        if saved_index is None:
+            saved_index = build_index(products)
+        results = search(products, keywords, saved_index)
+        
         def get_price(product):
             return product["price"]
 

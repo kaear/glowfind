@@ -29,13 +29,14 @@ def find_ids(index, keyword):
     return ids
 
 
-def search(products, text):
+def search(products, text, index=None):
     keywords = split_words(text)
     if not keywords:
         return []
 
     # keep only the products that have every keyword
-    index = build_index(products)
+    if index is None:
+        index = build_index(products)
     matches = find_ids(index, keywords[0])
     for keyword in keywords[1:]:
         matches = matches & find_ids(index, keyword)
