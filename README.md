@@ -4,6 +4,8 @@ A search engine for beauty products. Type keywords like "oat cream" to see match
 
 Made with Python, Flask, SQLite and HTML/CSS.
 
+**[See the price dashboard on Tableau](https://public.tableau.com/app/profile/karen.ear/viz/GlowFindBeautyPrices/Dashboard)**
+
 ## How to run
 
 ```bash
